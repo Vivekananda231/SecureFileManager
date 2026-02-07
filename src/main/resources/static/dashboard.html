@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure File Manager | Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar">
+        <div class="profile">
+            <img src="https://i.imgur.com/6VBx3io.png" alt="User">
+            <h3 id="profileUsername">User</h3>
+            <span class="role">JWT Authenticated</span>
+        </div>
+
+        <nav>
+            <button onclick="showSection('dashboard')">📊 Dashboard</button>
+            <button onclick="showSection('upload')">⬆ Upload Files</button>
+            <button onclick="showSection('files')">📁 My Files</button>
+            <button onclick="showSection('settings')">⚙ Settings</button>
+        </nav>
+
+        <button class="logout" onclick="logout()">🚪 Logout</button>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <h2>Secure File Management System</h2>
+            <span class="status">🔐 JWT Session Active</span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section visible">
+            <h3>Overview</h3>
+
+            <div class="stats">
+                <div class="card">
+                    <h4>Total Files</h4>
+                    <p id="totalFiles">0</p>
+                </div>
+                <div class="card">
+                    <h4>Total Storage</h4>
+                    <p id="totalSize">0 KB</p>
+                </div>
+                <div class="card">
+                    <h4>Last Upload</h4>
+                    <p id="lastUpload">—</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPLOAD -->
+        <section id="upload" class="section">
+            <h3>Upload File</h3>
+
+            <div class="upload-box">
+                <input type="file" id="fileInput">
+                <button onclick="uploadFile()">Upload Securely</button>
+            </div>
+
+            <p id="uploadMsg" class="msg"></p>
+        </section>
+
+        <!-- FILE LIST -->
+        <section id="files" class="section">
+            <h3>My Files</h3>
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Size</th>
+                    <th>Security</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="fileTable"></tbody>
+            </table>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="section">
+            <h3>Settings</h3>
+
+            <div class="settings-box">
+                <label>
+                    <input type="checkbox" checked disabled>
+                    Encryption Enabled (AES-256 + RSA-2048)
+                </label>
+
+                <button disabled>Change Password (Coming Soon)</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- JS -->
+<script src="/js/config.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/upload.js"></script>
+<script src="/js/dashboard.js"></script>
+
+</body>
+</html>

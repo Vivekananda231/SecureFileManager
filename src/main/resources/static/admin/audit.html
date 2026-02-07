@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | Audit Logs</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Admin Panel</h2>
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/admin/audit.html" class="active">Audit Logs</a>
+        <a onclick="logout()">Logout</a>
+    </aside>
+
+    <main class="content">
+        <h1>Audit Logs</h1>
+
+        <!-- FILTERS -->
+        <div class="filters">
+            <input type="text" id="filterUser" placeholder="Username">
+            <select id="filterAction">
+                <option value="">All Actions</option>
+                <option value="UPLOAD">UPLOAD</option>
+                <option value="DOWNLOAD">DOWNLOAD</option>
+                <option value="DELETE">DELETE</option>
+                <option value="LOGIN">LOGIN</option>
+                <option value="REGISTER">REGISTER</option>
+            </select>
+            <button onclick="loadLogs()">Apply</button>
+        </div>
+
+        <!-- TABLE -->
+        <table>
+            <thead>
+            <tr>
+                <th>User</th>
+                <th>Action</th>
+                <th>Details</th>
+                <th>Time</th>
+            </tr>
+            </thead>
+            <tbody id="auditTable"></tbody>
+        </table>
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+            <button onclick="prevPage()">Prev</button>
+            <span id="pageInfo"></span>
+            <button onclick="nextPage()">Next</button>
+        </div>
+
+    </main>
+</div>
+
+<script src="/js/auth.js"></script>
+<script src="/js/audit.js"></script>
+</body>
+</html>
